@@ -1,0 +1,92 @@
+{% comment %}
+  Faculty profile card (team page). Param: m = faculty member from admin_data.members.
+  Career lines are "|"-separated; a trailing ", <years>" segment is shown right-aligned.
+{% endcomment %}
+{% assign m = include.m %}
+<div class="faculty-card">
+  <div class="faculty-top">
+    <div class="faculty-photo">
+      <img src="{{ '/assets/img/members/' | append: m.photo | relative_url }}" alt="{{ m.name_en }}">
+    </div>
+    <div class="faculty-info">
+      <h3 class="faculty-name">{{ m.name_en }}</h3>
+      {% if m.position %}
+        <div class="faculty-position">{{ m.position }}</div>
+      {% endif %}
+      <div class="faculty-affiliations">
+        {% if m.affiliation %}
+          <div>{{ m.affiliation }}</div>
+        {% endif %}
+        {% for pos in m.secondary_positions %}
+          <div>{{ pos }}</div>
+        {% endfor %}
+      </div>
+      {% if m.email or m.office %}
+        <ul class="faculty-contact">
+          {% if m.email %}
+            <li>
+              <span class="faculty-icon"><i class="fa-solid fa-envelope"></i></span>{{ m.email }}
+            </li>
+          {% endif %}
+          {% if m.office %}
+            <li>
+              <span class="faculty-icon"><i class="fa-solid fa-location-dot"></i></span>{{ m.office }}
+            </li>
+          {% endif %}
+        </ul>
+      {% endif %}
+      {% if m.bio %}
+        {% assign bio_paragraphs = m.bio | split: '\n\n' %}
+        <div class="faculty-bio">
+          {% for para in bio_paragraphs %}
+            <p>{{ para }}</p>
+          {% endfor %}
+        </div>
+      {% endif %}
+    </div>
+  </div>
+
+  {% if m.education or m.career %}
+    <div class="faculty-details">
+      {% if m.education %}
+        <div class="faculty-edu">
+          <div class="faculty-label">Education</div>
+          <div>{{ m.education }}</div>
+        </div>
+      {% endif %}
+      {% if m.career %}
+        <div class="faculty-exp">
+          <div class="faculty-label">Experience</div>
+          <ul class="faculty-timeline">
+            {% assign career_lines = m.career | split: '|' %}
+            {% for line in career_lines %}
+              {% assign line = line | strip %}
+              {% if line != '' %}
+                {% assign parts = line | split: ', ' %}
+                {% assign years = parts | last | strip %}
+                {% if parts.size > 1 and years.size < 20 %}
+                  {% if years contains '19' or years contains '20' %}
+                    {% assign desc_len = line.size | minus: years.size | minus: 2 %}
+                    {% assign desc = line | slice: 0, desc_len %}
+                  {% else %}
+                    {% assign years = '' %}
+                    {% assign desc = line %}
+                  {% endif %}
+                {% else %}
+                  {% assign years = '' %}
+                  {% assign desc = line %}
+                {% endif %}
+                <li>
+                  <span class="faculty-role">{{ desc }}</span>
+                  {% if years != '' -%}
+                    <span class="faculty-years">{{ years }}</span>
+                  {%- endif %}
+                </li>
+              {% endif %}
+            {% endfor %}
+          </ul>
+        </div>
+      {% endif %}
+    </div>
+  {% endif %}
+</div>

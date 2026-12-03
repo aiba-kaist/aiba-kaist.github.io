@@ -21,53 +21,7 @@ nav_order: 2
 
 ## Faculty
 
-{% for m in faculty %}
-
-<div class="row mb-4">
-  <div class="col-sm-3">
-    <img class="img-fluid rounded" src="/assets/img/members/{{ m.photo }}" alt="{{ m.name_en }}">
-  </div>
-  <div class="col-sm-9">
-    <h4>{{ m.name_en }}</h4>
-    <p>{{ m.position }}<br>
-    {{ m.affiliation }}<br>
-
-    {% if m.secondary_positions %}
-    {% for pos in m.secondary_positions %}
-    {{ pos }}<br>
-    {% endfor %}
-    {% endif %}
-    </p>
-
-    <p><strong>Email:</strong> {{ m.email }}</p>
-    <p><strong>Office:</strong> {{ m.office }}</p>
-
-    {% if m.bio %}
-    {% assign bio_paragraphs = m.bio | split: "\n\n" %}
-    {% for para in bio_paragraphs %}
-    <p style="text-align:justify;">{{ para }}</p>
-    {% endfor %}
-    {% endif %}
-
-  </div>
-
-  <div class="col-sm-auto mt-4">
-  {% if m.education %}
-  <p><strong>Education:</strong> {{ m.education }}</p>
-  {% endif %}
-  
-  {% if m.career %}
-  <strong>Experience:</strong>
-  <ul>
-    {% assign career_lines = m.career | split: "|" %}
-    {% for line in career_lines %}
-    {% if line != "" %}<li>{{ line }}</li>{% endif %}
-    {% endfor %}
-  </ul>
-  {% endif %}
-  </div>
-</div>
-{% endfor %}
+{% for m in faculty %}{% include faculty_card.liquid m=m %}{% endfor %}
 
 ---
 

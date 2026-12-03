@@ -142,6 +142,154 @@ $polish-mist: #f5f7f9;
   }
 }
 
+/* ---------- team: faculty profile card ---------- */
+.faculty-card {
+  border: 1px solid var(--global-divider-color);
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--global-card-bg-color);
+  margin: 0.5rem 0 2rem;
+}
+
+.faculty-top {
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  gap: 26px;
+  align-items: center;
+  padding: 22px;
+}
+
+.faculty-photo img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  object-position: top;
+  border-radius: 12px;
+}
+
+.faculty-info {
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.faculty-name {
+  font-size: 1.6rem;
+  font-weight: 600;
+  margin: 0 0 2px;
+}
+
+.faculty-position {
+  font-size: 1.05rem;
+  font-weight: 500;
+  margin-bottom: 4px;
+}
+
+.faculty-affiliations {
+  color: var(--global-text-color-light);
+}
+
+.faculty-contact {
+  list-style: none;
+  margin: 14px 0 0;
+  padding: 0;
+
+  li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 6px;
+  }
+}
+
+.faculty-icon {
+  flex: 0 0 28px;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: $polish-chip-bg;
+  color: var(--global-theme-color);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+}
+
+.faculty-bio {
+  margin-top: 14px;
+
+  p {
+    margin-bottom: 0.5rem;
+  }
+}
+
+.faculty-details {
+  display: grid;
+  grid-template-columns: 1fr 1.9fr;
+  gap: 28px;
+  padding: 18px 22px 20px;
+  background: $polish-mist;
+  border-top: 1px solid var(--global-divider-color);
+  font-size: 0.925rem;
+  line-height: 1.5;
+}
+
+.faculty-label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  color: var(--global-text-color-light);
+  margin-bottom: 6px;
+}
+
+.faculty-timeline {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+
+  li {
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 16px;
+    padding: 0 0 8px 16px;
+
+    // small dot + connecting line
+    &::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0.5em;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--global-theme-color);
+    }
+
+    &:not(:last-child)::after {
+      content: "";
+      position: absolute;
+      left: 3px;
+      top: calc(0.5em + 9px);
+      bottom: 0;
+      width: 1px;
+      background: $polish-chip-border;
+    }
+
+    &:last-child {
+      padding-bottom: 0;
+    }
+  }
+}
+
+.faculty-years {
+  flex: 0 0 auto;
+  color: var(--global-text-color-light);
+  white-space: nowrap;
+}
+
 /* ---------- teaching: course list ---------- */
 .teach-list {
   margin: 0.5rem 0 1.5rem;
@@ -266,6 +414,54 @@ $polish-mist: #f5f7f9;
 
   .member-grid {
     grid-template-columns: 1fr;
+  }
+
+  // faculty: small photo beside name + title; affiliations and contact use the full width below
+  .faculty-top {
+    grid-template-columns: 96px 1fr;
+    column-gap: 14px;
+    row-gap: 2px;
+    align-items: start;
+    padding: 16px;
+  }
+
+  .faculty-photo {
+    grid-row: 1 / span 2;
+  }
+
+  .faculty-info {
+    display: contents;
+  }
+
+  .faculty-name {
+    font-size: 1.3rem;
+    align-self: end;
+  }
+
+  .faculty-position {
+    align-self: start;
+  }
+
+  .faculty-affiliations,
+  .faculty-contact,
+  .faculty-bio {
+    grid-column: 1 / -1;
+    font-size: 0.95rem;
+  }
+
+  .faculty-affiliations {
+    margin-top: 10px;
+  }
+
+  .faculty-details {
+    grid-template-columns: 1fr;
+    gap: 16px;
+    padding: 16px;
+  }
+
+  .faculty-timeline li {
+    flex-direction: column;
+    gap: 0;
   }
 
   .contact-card {
