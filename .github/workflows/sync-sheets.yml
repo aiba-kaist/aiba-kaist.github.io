@@ -3,36 +3,52 @@ name: Sync Google Sheets to Jekyll
 on:
   repository_dispatch:
     types: [sheets-update]
-  workflow_dispatch:  # 수동 실행 가능
+  workflow_dispatch: # 수동 실행 가능
+
+permissions:
+  contents: write # 동기화 결과 커밋
+  actions: write # 배포 워크플로 실행
 
 jobs:
   sync:
     runs-on: ubuntu-latest
-    
+
     steps:
       - name: Checkout repository
         uses: actions/checkout@v6
-      
+
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
-          python-version: '3.11'
-      
+          python-version: "3.11"
+
       - name: Install dependencies
         run: |
           pip install gspread google-auth pyyaml
-      
+
       - name: Sync data from Google Sheets
         env:
           GOOGLE_CREDENTIALS: ${{ secrets.GOOGLE_CREDENTIALS }}
           SHEET_ID: ${{ secrets.SHEET_ID }}
         run: |
           python scripts/sync_sheets.py
-      
+
       - name: Commit and push changes
         run: |
           git config --local user.email "github-actions[bot]@users.noreply.github.com"
           git config --local user.name "github-actions[bot]"
-          git add -A
-          git diff --staged --quiet || git commit -m "Auto-sync from Google Sheets"
-          git push
+          git add _data/admin_data.json _bibliography/papers.bib
+          if git diff --staged --quiet; then
+            echo "No changes"
+          else
+            git commit -m "Auto-sync from Google Sheets"
+            git push
+            echo "CHANGED=true" >> "$GITHUB_ENV"
+          fi
+
+      # GITHUB_TOKEN으로 push한 커밋은 배포를 자동으로 시작하지 않으므로 직접 실행
+      - name: Deploy site
+        if: env.CHANGED == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run deploy.yml --ref "${{ github.ref_name }}"
