@@ -2,17 +2,38 @@
 layout: default
 ---
 <div class="post">
-  <header class="post-header">
-    <h1 class="post-title">
-      {% if site.title == 'blank' %}
-        <span class="font-weight-bold">{{ site.first_name }}</span> {{ site.middle_name }}
-        {{ site.last_name }}
-      {% else %}
-        {{ site.title }}
-      {% endif %}
-    </h1>
-    <p class="desc">{{ page.subtitle }}</p>
-  </header>
+  {% if page.hero %}
+    <!-- Landing hero: lab name + intro (page content) beside the hero illustration -->
+    <section class="landing-hero">
+      <div class="landing-hero-grid">
+        <div class="landing-hero-text">
+          {% if page.hero.eyebrow %}
+            <div class="landing-eyebrow">{{ page.hero.eyebrow }}</div>
+          {% endif %}
+          <h1 class="landing-title">{{ site.title }}</h1>
+          {% if page.hero.subtitle %}
+            <p class="landing-sub">{{ page.hero.subtitle }}</p>
+          {% endif %}
+          <div class="landing-intro">{{ content }}</div>
+        </div>
+        {% if page.hero.illustration %}
+          <div class="landing-hero-figure">{% include {{ page.hero.illustration }} %}</div>
+        {% endif %}
+      </div>
+    </section>
+  {% else %}
+    <header class="post-header">
+      <h1 class="post-title">
+        {% if site.title == 'blank' %}
+          <span class="font-weight-bold">{{ site.first_name }}</span> {{ site.middle_name }}
+          {{ site.last_name }}
+        {% else %}
+          {{ site.title }}
+        {% endif %}
+      </h1>
+      <p class="desc">{{ page.subtitle }}</p>
+    </header>
+  {% endif %}
 
   <article>
     {% if page.profile %}
@@ -38,7 +59,34 @@ layout: default
       </div>
     {% endif %}
 
-    <div class="clearfix">{{ content }}</div>
+    {% unless page.hero %}
+      <div class="clearfix">{{ content }}</div>
+    {% endunless %}
+
+    <!-- Research areas as cards -->
+    {% if page.research_areas %}
+      <h2>Research Areas</h2>
+      <div class="landing-areas">
+        {% for area in page.research_areas %}
+          <div class="landing-area">
+            <div class="landing-area-figure">
+              <img src="{{ area.image | prepend: 'assets/img/' | relative_url }}" alt="" loading="lazy">
+            </div>
+            <div class="landing-area-body">
+              <h3>{{ area.title }}</h3>
+              <p>{{ area.description }}</p>
+              {% if area.keywords %}
+                <ul class="landing-chips">
+                  {% for keyword in area.keywords %}
+                    <li>{{ keyword }}</li>
+                  {% endfor %}
+                </ul>
+              {% endif %}
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+    {% endif %}
 
     <!-- Latest news (full list at /news/) -->
     {% assign admin_news = site.data.admin_data.news %}

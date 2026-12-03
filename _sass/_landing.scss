@@ -1,0 +1,246 @@
+/*******************************************************************************
+ * Landing page (about layout with `hero` / `research_areas` front matter)
+ ******************************************************************************/
+
+$landing-ink: #1d2b3a;
+$landing-mist: #f5f7f9;
+$landing-muted: #7d93a8;
+$landing-chip-bg: #eef4f9;
+$landing-chip-border: #d7e3ee;
+$landing-chip-text: #284967;
+$landing-dot: #cdd9e5;
+
+/* ---------- hero ---------- */
+.landing-hero {
+  position: relative;
+  // pull up into the page's top margin (container .mt-5) so the gap under the navbar stays small
+  margin-top: -0.75rem;
+  padding: 0 0 0.5rem;
+
+  // faint dot grid that fades out toward the bottom and sides
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle, $landing-dot 1px, transparent 1.3px) 0 0 / 22px 22px;
+    -webkit-mask-image: radial-gradient(ellipse 85% 100% at 50% 0%, #000 35%, transparent 100%);
+    mask-image: radial-gradient(ellipse 85% 100% at 50% 0%, #000 35%, transparent 100%);
+    pointer-events: none;
+  }
+}
+
+.landing-hero-grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 390px;
+  gap: 36px;
+  align-items: center;
+}
+
+.landing-eyebrow {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 2.2px;
+  text-transform: uppercase;
+  color: $landing-muted;
+  margin-bottom: 10px;
+
+  .ini {
+    color: var(--global-theme-color);
+    font-weight: 800;
+  }
+}
+
+.landing-title {
+  font-size: 48px;
+  font-weight: 300;
+  line-height: 1.1;
+  margin: 0 0 4px;
+}
+
+.landing-sub {
+  margin: 0 0 22px;
+  color: var(--global-text-color-light);
+}
+
+.landing-intro {
+  line-height: 1.65;
+
+  p:last-child {
+    margin-bottom: 0;
+  }
+}
+
+.landing-hero-figure svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* gentle motion on the hero illustration */
+.landing-hero-figure {
+  .dot {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: landing-pulse 2.8s ease-in-out infinite;
+  }
+  .ring {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: landing-spin 80s linear infinite;
+  }
+  .flow {
+    animation: landing-flow 2.2s linear infinite;
+  }
+  .core {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: landing-breathe 4s ease-in-out infinite;
+  }
+}
+
+@keyframes landing-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.7);
+    opacity: 0.55;
+  }
+}
+@keyframes landing-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes landing-flow {
+  to {
+    stroke-dashoffset: -18;
+  }
+}
+@keyframes landing-breathe {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.045);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .landing-hero-figure * {
+    animation: none !important;
+  }
+}
+
+/* ---------- research area cards ---------- */
+.landing-areas {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  margin-bottom: 1rem;
+}
+
+.landing-area {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--global-divider-color);
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--global-card-bg-color);
+  transition:
+    transform 0.2s,
+    box-shadow 0.2s;
+
+  &:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 24px rgba(24, 61, 102, 0.1);
+  }
+}
+
+.landing-area-figure {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 2 / 1;
+  background: $landing-mist;
+
+  img {
+    width: 78%;
+    height: 100%;
+    object-fit: contain;
+  }
+}
+
+.landing-area-body {
+  padding: 14px 16px 16px;
+  font-size: 0.875rem;
+  line-height: 1.55;
+
+  h3 {
+    font-size: 1rem;
+    font-weight: 700;
+    margin: 0 0 6px;
+  }
+
+  p {
+    margin: 0;
+  }
+}
+
+.landing-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    font-size: 12px;
+    padding: 2px 9px;
+    border-radius: 20px;
+    background: $landing-chip-bg;
+    border: 1px solid $landing-chip-border;
+    color: $landing-chip-text;
+  }
+}
+
+/* ---------- smaller screens ---------- */
+@media (max-width: 991.98px) {
+  .landing-hero-grid {
+    grid-template-columns: 1fr 330px;
+    gap: 28px;
+  }
+}
+
+@media (max-width: 767.98px) {
+  // phone order: lab name block, then illustration, then intro paragraph
+  .landing-hero-grid {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+  }
+  .landing-hero-text {
+    display: contents;
+  }
+  .landing-hero-figure {
+    order: 1;
+    width: 100%;
+    max-width: 350px;
+    margin: 0 auto 14px;
+  }
+  .landing-intro {
+    order: 2;
+  }
+  .landing-title {
+    font-size: 38px;
+  }
+  .landing-areas {
+    grid-template-columns: 1fr;
+  }
+}
