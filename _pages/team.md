@@ -7,14 +7,6 @@ nav: true
 nav_order: 2
 ---
 
-<style>
-.member-row { transition: background 0.2s; border-radius: 8px; padding: 0.5rem; }
-.member-row:hover { background: rgba(0,0,0,0.02); }
-.member-row h5 a:hover { color: var(--global-theme-color) !important; }
-.member-row img { transition: transform 0.2s; }
-.member-row:hover img { transform: scale(1.05); }
-</style>
-
 {% assign members_data = site.data.admin_data.members %}
 
 {% if members_data %}
@@ -26,9 +18,11 @@ nav_order: 2
 {% assign alumni = members_data | where: "role", "Alumni" %}
 
 {% if faculty.size > 0 %}
+
 ## Faculty
 
 {% for m in faculty %}
+
 <div class="row mb-4">
   <div class="col-sm-3">
     <img class="img-fluid rounded" src="/assets/img/members/{{ m.photo }}" alt="{{ m.name_en }}">
@@ -44,16 +38,17 @@ nav_order: 2
     {% endfor %}
     {% endif %}
     </p>
-    
+
     <p><strong>Email:</strong> {{ m.email }}</p>
     <p><strong>Office:</strong> {{ m.office }}</p>
-    
+
     {% if m.bio %}
     {% assign bio_paragraphs = m.bio | split: "\n\n" %}
     {% for para in bio_paragraphs %}
     <p style="text-align:justify;">{{ para }}</p>
     {% endfor %}
     {% endif %}
+
   </div>
 
   <div class="col-sm-auto mt-4">
@@ -75,131 +70,43 @@ nav_order: 2
 {% endfor %}
 
 ---
+
 {% endif %}
 
 {% if phd.size > 0 %}
+
 ## Ph.D. Students
 
-{% for m in phd %}
-{% assign name_parts = m.name_en | split: ' ' %}
-{% assign last_name = name_parts | last %}
-{% assign year_diff = 2026 | minus: m.start_year | plus: 1 %}
-{% if year_diff == 1 %}{% assign year_str = "1st year" %}
-{% elsif year_diff == 2 %}{% assign year_str = "2nd year" %}
-{% elsif year_diff == 3 %}{% assign year_str = "3rd year" %}
-{% else %}{% assign year_str = year_diff | append: "th year" %}{% endif %}
-
-<div class="row mb-4 member-row" style="align-items:center;">
-  <div class="col-auto">
-    <a href="/publications/?author={{ last_name }}">
-      <img class="rounded" src="/assets/img/members/{{ m.photo }}" alt="{{ m.name_en }}" style="width:100px;height:100px;object-fit:cover;object-position:top;">
-    </a>
-  </div>
-  <div class="col">
-    <h5 style="margin-bottom:0.25rem;"><a href="/publications/?author={{ last_name }}" style="color:inherit;text-decoration:none;">{{ m.name_en }}</a></h5>
-    {% if m.research_area.size > 0 %}<p style="margin:0.15rem 0;color:#495057;">{{ m.research_area }}</p>{% endif %}
-    {% if m.start_year and m.start_year > 0 %}<p style="margin:0.15rem 0;color:#6c757d;">{{ year_str }}</p>{% endif %}
-    {% assign has_contact = false %}
-    {% if m.email.size > 0 %}{% assign has_contact = true %}{% endif %}
-    {% if m.website.size > 0 %}{% assign has_contact = true %}{% endif %}
-    {% if m.job_market.size > 0 %}{% assign has_contact = true %}{% endif %}
-    {% if has_contact %}
-    <p style="margin:0.15rem 0;color:#6c757d;">
-      {% if m.email.size > 0 %}<a href="mailto:{{ m.email }}">{{ m.email }}</a>{% endif %}
-      {% if m.website.size > 0 %}{% if m.email.size > 0 %} · {% endif %}<a href="{{ m.website }}">Homepage</a>{% endif %}
-      {% if m.job_market.size > 0 %}<span style="margin-left:0.5rem;background:#dc3545;color:white;padding:2px 8px;border-radius:4px;font-size:0.85rem;">📢 Job Market {{ m.job_market }}</span>{% endif %}
-    </p>
-    {% endif %}
-  </div>
+<div class="member-grid">
+{% for m in phd %}{% include member_card.liquid m=m show_year=true %}{% endfor %}
 </div>
-{% endfor %}
-
----
 {% endif %}
 
 {% if ms.size > 0 %}
+
 ## M.S. Students
 
-{% for m in ms %}
-{% assign name_parts = m.name_en | split: ' ' %}
-{% assign last_name = name_parts | last %}
-{% assign year_diff = 2026 | minus: m.start_year | plus: 1 %}
-{% if year_diff == 1 %}{% assign year_str = "1st year" %}
-{% elsif year_diff == 2 %}{% assign year_str = "2nd year" %}
-{% else %}{% assign year_str = year_diff | append: "th year" %}{% endif %}
-
-<div class="row mb-4 member-row" style="align-items:center;">
-  <div class="col-auto">
-    <a href="/publications/?author={{ last_name }}">
-      <img class="rounded" src="/assets/img/members/{{ m.photo }}" alt="{{ m.name_en }}" style="width:100px;height:100px;object-fit:cover;object-position:top;">
-    </a>
-  </div>
-  <div class="col">
-    <h5 style="margin-bottom:0.25rem;"><a href="/publications/?author={{ last_name }}" style="color:inherit;text-decoration:none;">{{ m.name_en }}</a></h5>
-    {% if m.research_area.size > 0 %}<p style="margin:0.15rem 0;color:#495057;">{{ m.research_area }}</p>{% endif %}
-    {% if m.start_year and m.start_year > 0 %}<p style="margin:0.15rem 0;color:#6c757d;">{{ year_str }}</p>{% endif %}
-    {% assign has_contact = false %}
-    {% if m.email.size > 0 %}{% assign has_contact = true %}{% endif %}
-    {% if m.website.size > 0 %}{% assign has_contact = true %}{% endif %}
-    {% if has_contact %}
-    <p style="margin:0.15rem 0;color:#6c757d;">
-      {% if m.email.size > 0 %}<a href="mailto:{{ m.email }}">{{ m.email }}</a>{% endif %}
-      {% if m.website.size > 0 %}{% if m.email.size > 0 %} · {% endif %}<a href="{{ m.website }}">Homepage</a>{% endif %}
-    </p>
-    {% endif %}
-  </div>
+<div class="member-grid">
+{% for m in ms %}{% include member_card.liquid m=m show_year=true %}{% endfor %}
 </div>
-{% endfor %}
-
----
 {% endif %}
 
 {% if undergrad.size > 0 %}
+
 ## Undergraduate Researcher
 
-{% for m in undergrad %}
-{% assign name_parts = m.name_en | split: ' ' %}
-{% assign last_name = name_parts | last %}
-
-<div class="row mb-4 member-row" style="align-items:center;">
-  <div class="col-auto">
-    <a href="/publications/?author={{ last_name }}">
-      <img class="rounded" src="/assets/img/members/{{ m.photo }}" alt="{{ m.name_en }}" style="width:100px;height:100px;object-fit:cover;object-position:top;">
-    </a>
-  </div>
-  <div class="col">
-    <h5 style="margin-bottom:0.25rem;"><a href="/publications/?author={{ last_name }}" style="color:inherit;text-decoration:none;">{{ m.name_en }}</a></h5>
-    {% if m.research_area.size > 0 %}<p style="margin:0.15rem 0;color:#495057;">{{ m.research_area }}</p>{% endif %}
-    {% assign has_contact = false %}
-    {% if m.email.size > 0 %}{% assign has_contact = true %}{% endif %}
-    {% if m.website.size > 0 %}{% assign has_contact = true %}{% endif %}
-    {% if has_contact %}
-    <p style="margin:0.15rem 0;color:#6c757d;">
-      {% if m.email.size > 0 %}<a href="mailto:{{ m.email }}">{{ m.email }}</a>{% endif %}
-      {% if m.website.size > 0 %}{% if m.email.size > 0 %} · {% endif %}<a href="{{ m.website }}">Homepage</a>{% endif %}
-    </p>
-    {% endif %}
-  </div>
+<div class="member-grid">
+{% for m in undergrad %}{% include member_card.liquid m=m %}{% endfor %}
 </div>
-{% endfor %}
-
----
 {% endif %}
 
 {% if alumni.size > 0 %}
+
 ## Alumni
 
-{% for m in alumni %}
-<div class="row mb-3" style="align-items:center;">
-  <div class="col-auto">
-    <img class="rounded" src="/assets/img/members/{{ m.photo }}" alt="{{ m.name_en }}" style="width:80px;height:80px;object-fit:cover;object-position:top;">
-  </div>
-  <div class="col">
-    <h5 style="margin-bottom:0.25rem;">{{ m.name_en }}</h5>
-    <p style="margin:0;color:#6c757d;">{{ m.graduation_info }}</p>
-  </div>
+<div class="member-grid">
+{% for m in alumni %}{% include member_card.liquid m=m alumni=true %}{% endfor %}
 </div>
-{% endfor %}
 {% endif %}
 
 {% else %}

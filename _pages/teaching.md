@@ -17,21 +17,33 @@ nav_order: 6
 ## Current Courses
 
 ### KAIST
-(All courses are graduate-level unless otherwise noted.)
 
+<p class="teach-note">(All courses are graduate-level unless otherwise noted.)</p>
+
+<ul class="teach-list">
 {% for c in current %}
-##### [{{ c.course_code }}] {{ c.course_name }}
-{% if c.topics %}- Topics: {{ c.topics }}{% endif %}
-
+  <li>
+    {% if c.course_code %}<span class="teach-code">{{ c.course_code }}</span>{% endif %}
+    <span class="teach-name">{{ c.course_name }}</span>
+    {% if c.topics %}<span class="teach-term">Topics: {{ c.topics }}</span>{% endif %}
+  </li>
 {% endfor %}
+</ul>
 
----
+{% if past.size > 0 %}
 
 ## Past Courses
 
+<ul class="teach-list">
 {% for c in past %}
-- {{ c.course_name }}{% if c.semester %} ({{ c.semester }}){% endif %}
+  <li>
+    {% if c.course_code %}<span class="teach-code">{{ c.course_code }}</span>{% endif %}
+    <span class="teach-name">{{ c.course_name }}</span>
+    {% if c.semester %}<span class="teach-term">{{ c.semester }}</span>{% endif %}
+  </li>
 {% endfor %}
+</ul>
+{% endif %}
 
 {% else %}
 
@@ -42,10 +54,12 @@ nav_order: 6
 ### KAIST Graduate School of Business
 
 **MGT 562 - Business Analytics**
+
 - Graduate level course on data analytics for business decision-making
 - Topics: Machine Learning, Deep Learning, NLP, Causal Inference
 
-**MGT 565 - IT and Strategy**  
+**MGT 565 - IT and Strategy**
+
 - Graduate level course on strategic implications of IT
 - Topics: Platform Economics, AI/IT Economics, Digital Transformation
 

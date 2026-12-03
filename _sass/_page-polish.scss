@@ -1,0 +1,281 @@
+/*******************************************************************************
+ * Subtle polish for the inner pages (page layout): shared header,
+ * team member cards, teaching course list, contact card.
+ * Visual language follows _sass/_landing.scss.
+ ******************************************************************************/
+
+$polish-dot: #cdd9e5;
+$polish-chip-bg: #eef4f9;
+$polish-chip-border: #d7e3ee;
+$polish-chip-text: #284967;
+$polish-mist: #f5f7f9;
+
+/* ---------- shared page header ---------- */
+.post-header.page-banner {
+  position: relative;
+  // same small gap under the navbar as the landing page
+  margin-top: -0.75rem;
+  padding: 0 0 0.25rem;
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: -0.5rem 0 -1rem;
+    background: radial-gradient(circle, $polish-dot 1px, transparent 1.3px) 0 0 / 22px 22px;
+    -webkit-mask-image: radial-gradient(ellipse 80% 100% at 50% 0%, #000 30%, transparent 100%);
+    mask-image: radial-gradient(ellipse 80% 100% at 50% 0%, #000 30%, transparent 100%);
+    pointer-events: none;
+  }
+
+  .post-title,
+  .post-description {
+    position: relative;
+  }
+
+  .post-title {
+    font-size: 2.75rem;
+    font-weight: 300;
+    text-transform: capitalize;
+    margin-bottom: 0.25rem;
+  }
+
+  .post-description {
+    font-size: 0.95rem;
+    color: var(--global-text-color-light);
+  }
+}
+
+/* ---------- shared keyword chips ---------- */
+.polish-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin: 6px 0 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    font-size: 13px;
+    padding: 1px 9px;
+    border-radius: 20px;
+    background: $polish-chip-bg;
+    border: 1px solid $polish-chip-border;
+    color: $polish-chip-text;
+  }
+}
+
+/* ---------- team: member cards ---------- */
+.member-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+  margin: 0.5rem 0 2rem;
+}
+
+.member-card {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  padding: 14px;
+  border: 1px solid var(--global-divider-color);
+  border-radius: 12px;
+  background: var(--global-card-bg-color);
+  transition:
+    transform 0.2s,
+    box-shadow 0.2s;
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(24, 61, 102, 0.08);
+  }
+
+  .member-photo img {
+    display: block;
+    width: 92px;
+    height: 92px;
+    object-fit: cover;
+    object-position: top;
+    border-radius: 10px;
+  }
+
+  .member-info {
+    min-width: 0;
+    font-size: 0.95rem;
+    line-height: 1.45;
+  }
+
+  h3 {
+    font-size: 1.15rem;
+    font-weight: 600;
+    margin: 0 0 2px;
+
+    a {
+      color: inherit;
+      text-decoration: none;
+
+      &:hover {
+        color: var(--global-theme-color);
+      }
+    }
+  }
+
+  .member-meta {
+    color: var(--global-text-color-light);
+    margin-top: 6px;
+    overflow-wrap: anywhere;
+  }
+
+  .member-job-market {
+    display: inline-block;
+    margin-top: 6px;
+    padding: 1px 8px;
+    border-radius: 4px;
+    background: #b88f5a;
+    color: #fff;
+    font-size: 12px;
+    font-weight: 600;
+  }
+
+  &.is-alumni .member-photo img {
+    width: 72px;
+    height: 72px;
+  }
+}
+
+/* ---------- teaching: course list ---------- */
+.teach-list {
+  margin: 0.5rem 0 1.5rem;
+  padding: 0;
+  list-style: none;
+
+  li {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--global-divider-color);
+
+    &:first-child {
+      border-top: 1px solid var(--global-divider-color);
+    }
+  }
+
+  .teach-code {
+    flex: 0 0 auto;
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 0.2em 0.55em;
+    border: 1px solid var(--global-theme-color);
+    border-radius: 0.25rem;
+    color: var(--global-theme-color);
+    white-space: nowrap;
+  }
+
+  .teach-name {
+    font-size: 1.05rem;
+  }
+
+  .teach-term {
+    color: var(--global-text-color-light);
+    font-size: 0.875rem;
+  }
+}
+
+.teach-note {
+  color: var(--global-text-color-light);
+  font-size: 0.875rem;
+}
+
+/* ---------- contact: info card ---------- */
+.contact-card {
+  border: 1px solid var(--global-divider-color);
+  border-radius: 12px;
+  overflow: hidden;
+  margin: 0.5rem 0 2rem;
+
+  .contact-card-head {
+    padding: 18px 22px;
+    background: $polish-mist;
+    border-bottom: 1px solid var(--global-divider-color);
+
+    .contact-lab {
+      font-weight: 700;
+      font-size: 1.05rem;
+    }
+
+    .contact-org {
+      color: var(--global-text-color-light);
+      font-size: 0.9rem;
+    }
+  }
+
+  .contact-items {
+    display: grid;
+    grid-template-columns: 1.25fr 1.25fr 0.9fr;
+  }
+
+  .contact-item {
+    display: flex;
+    gap: 12px;
+    padding: 18px 22px;
+    font-size: 0.925rem;
+    line-height: 1.5;
+
+    & + .contact-item {
+      border-left: 1px solid var(--global-divider-color);
+    }
+  }
+
+  .contact-icon {
+    flex: 0 0 34px;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: $polish-chip-bg;
+    color: var(--global-theme-color);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+  }
+
+  .contact-nowrap {
+    white-space: nowrap;
+  }
+
+  .contact-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+    color: var(--global-text-color-light);
+    margin-bottom: 2px;
+  }
+}
+
+/* ---------- publications: subtle venue color ---------- */
+.publications ol.bibliography li .periodical em {
+  color: #24598c;
+}
+
+/* ---------- smaller screens ---------- */
+@media (max-width: 767.98px) {
+  .post-header.page-banner .post-title {
+    font-size: 2.25rem;
+  }
+
+  .member-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .contact-card {
+    .contact-items {
+      grid-template-columns: 1fr;
+    }
+
+    .contact-item + .contact-item {
+      border-left: 0;
+      border-top: 1px solid var(--global-divider-color);
+    }
+  }
+}

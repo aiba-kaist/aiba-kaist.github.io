@@ -1,0 +1,76 @@
+{% comment %}
+  One team member card (team page).
+  Params: m = member from admin_data.members; show_year = true to show "Nth year";
+  alumni = true for the compact alumni variant.
+{% endcomment %}
+{% assign m = include.m %}
+{% assign name_parts = m.name_en | split: ' ' %}
+{% assign last_name = name_parts | last %}
+{% assign pub_link = '/publications/?author=' | append: last_name | relative_url %}
+<div class="member-card{% if include.alumni %} is-alumni{% endif %}">
+  <div class="member-photo">
+    {% if include.alumni %}
+      <img src="{{ '/assets/img/members/' | append: m.photo | relative_url }}" alt="{{ m.name_en }}" loading="lazy">
+    {% else %}
+      <a href="{{ pub_link }}"><img src="{{ '/assets/img/members/' | append: m.photo | relative_url }}" alt="{{ m.name_en }}" loading="lazy"></a>
+    {% endif %}
+  </div>
+  <div class="member-info">
+    <h3>
+      {% if include.alumni -%}
+        {{- m.name_en -}}
+      {%- else -%}
+        <a href="{{ pub_link }}">{{ m.name_en }}</a>
+      {%- endif %}
+    </h3>
+    {% if include.alumni %}
+      {% if m.graduation_info %}
+        <div class="member-meta">{{ m.graduation_info }}</div>
+      {% endif %}
+    {% else %}
+      {% if m.research_area.size > 0 %}
+        <ul class="polish-chips">
+          {% assign areas = m.research_area | split: ',' %}
+          {% for a in areas %}
+            <li>{{ a | strip }}</li>
+          {% endfor %}
+        </ul>
+      {% endif %}
+      {% assign meta = '' %}
+      {% if include.show_year and m.start_year and m.start_year > 0 %}
+        {% assign this_year = site.time | date: '%Y' | plus: 0 %}
+        {% assign year_diff = this_year | minus: m.start_year | plus: 1 %}
+        {% assign mod100 = year_diff | modulo: 100 %}
+        {% assign mod10 = year_diff | modulo: 10 %}
+        {% if mod100 >= 11 and mod100 <= 13 %}
+          {% assign suffix = 'th' %}
+        {% elsif mod10 == 1 %}
+          {% assign suffix = 'st' %}
+        {% elsif mod10 == 2 %}
+          {% assign suffix = 'nd' %}
+        {% elsif mod10 == 3 %}
+          {% assign suffix = 'rd' %}
+        {% else %}
+          {% assign suffix = 'th' %}
+        {% endif %}
+        {% capture meta %}{{ year_diff }}{{ suffix }} year{% endcapture %}
+      {% endif %}
+      {% if meta != '' or m.email.size > 0 or m.website.size > 0 %}
+        <div class="member-meta">
+          {{- meta -}}
+          {%- if m.email.size > 0 -%}
+            {%- if meta != '' %} · {% endif -%}
+            <a href="mailto:{{ m.email }}">{{ m.email }}</a>
+          {%- endif -%}
+          {%- if m.website.size > 0 -%}
+            {%- if meta != '' or m.email.size > 0 %} · {% endif -%}
+            <a href="{{ m.website }}">Homepage</a>
+          {%- endif -%}
+        </div>
+      {% endif %}
+      {% if m.job_market.size > 0 %}
+        <span class="member-job-market">Job Market {{ m.job_market }}</span>
+      {% endif %}
+    {% endif %}
+  </div>
+</div>
