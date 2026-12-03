@@ -36,7 +36,14 @@
         </ul>
       {% endif %}
       {% if m.bio %}
-        {% assign bio_paragraphs = m.bio | split: '\n\n' %}
+        {%- comment -%}
+          Split the bio into paragraphs at blank lines. newline_to_br turns \n and \r\n
+          into "<br />" + newline, so a blank line becomes two of those in a row.
+        {%- endcomment -%}
+        {% capture para_sep %}<br />
+<br />
+{% endcapture %}
+        {% assign bio_paragraphs = m.bio | strip | newline_to_br | split: para_sep %}
         <div class="faculty-bio">
           {% for para in bio_paragraphs %}
             <p>{{ para }}</p>

@@ -23,7 +23,7 @@ nav_order: 6
 <ul class="teach-list">
 {% for c in current %}
   <li>
-    {% if c.course_code %}<span class="teach-code">{{ c.course_code }}</span>{% endif %}
+    {% if c.course_code and c.course_code != "" %}<span class="teach-code">{{ c.course_code }}</span>{% endif %}
     <span class="teach-name">{{ c.course_name }}</span>
     {% if c.topics %}<span class="teach-term">Topics: {{ c.topics }}</span>{% endif %}
   </li>
@@ -37,7 +37,7 @@ nav_order: 6
 <ul class="teach-list">
 {% for c in past %}
   <li>
-    {% if c.course_code %}<span class="teach-code">{{ c.course_code }}</span>{% endif %}
+    {% if c.course_code and c.course_code != "" %}<span class="teach-code">{{ c.course_code }}</span>{% endif %}
     <span class="teach-name">{{ c.course_name }}</span>
     {% if c.semester %}<span class="teach-term">{{ c.semester }}</span>{% endif %}
   </li>
