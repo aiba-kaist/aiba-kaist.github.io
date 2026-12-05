@@ -1,0 +1,95 @@
+{% comment %}
+  One Education/Experience entry on the faculty card:
+    Experience:  Organization, Title ..... years
+                 Unit (when given)
+    Education:   Degree
+                 Institution
+  Params: line = one entry from admin_data (the org may be wrapped in <strong>;
+          a "(Location)" and a trailing ", years" are optional)
+          org_last = true when the organization comes last ("Degree, Institution"),
+          as in Education; otherwise it comes first ("Org, Unit, Title"), as in Experience.
+{% endcomment %}
+{% assign fe_text = include.line | strip %}
+{% if fe_text != '' %}
+  {% comment %} trailing ", years" {% endcomment %}
+  {% assign years = '' %}
+  {% assign comma_parts = fe_text | split: ', ' %}
+  {% assign last_part = comma_parts | last | strip %}
+  {% if comma_parts.size > 1 and last_part.size < 20 %}
+    {% if last_part contains '19' or last_part contains '20' %}
+      {% assign years = last_part %}
+      {% assign desc_len = fe_text.size | minus: years.size | minus: 2 %}
+      {% assign fe_text = fe_text | slice: 0, desc_len %}
+    {% endif %}
+  {% endif %}
+
+  {% comment %} "(Location)" {% endcomment %}
+  {% assign loc = '' %}
+  {% if fe_text contains '(' and fe_text contains ')' %}
+    {% assign after_paren = fe_text | split: '(' %}
+    {% assign loc = after_paren[1] | split: ')' | first | strip %}
+    {% capture loc_paren %}({{ after_paren[1] | split: ')' | first }}){% endcapture %}
+    {% assign fe_text = fe_text | remove_first: loc_paren %}
+  {% endif %}
+
+  {% comment %} organization and the rest {% endcomment %}
+  {% assign raw_parts = fe_text | split: ',' %}
+  {% assign items = '' | split: '' %}
+  {% for p in raw_parts %}
+    {% assign part = p | strip %}
+    {% if part != '' %}
+      {% assign items = items | push: part %}
+    {% endif %}
+  {% endfor %}
+  {% assign rest_count = items.size | minus: 1 %}
+  {% assign title = '' %}
+  {% if include.org_last %}
+    {% assign org = items | last %}
+    {% assign details = items | slice: 0, rest_count %}
+  {% else %}
+    {% comment %} "Org, Unit, Title": the title follows the org; the unit is the second line {% endcomment %}
+    {% assign org = items | first %}
+    {% if rest_count > 0 %}
+      {% assign title = items | last %}
+      {% assign unit_count = rest_count | minus: 1 %}
+      {% assign details = items | slice: 1, unit_count %}
+    {% else %}
+      {% assign details = '' | split: '' %}
+    {% endif %}
+  {% endif %}
+
+  <li>
+    {% if include.org_last %}
+      <div class="faculty-entry-head">
+        <span class="faculty-head-main">{{ details | join: ', ' }}</span>
+        {%- if years != '' %}
+          <span class="faculty-years">{{ years }}</span>
+        {%- endif %}
+      </div>
+      <div class="faculty-entry-line">
+        <span class="faculty-org">{{ org | strip_html }}</span>
+        {%- if loc != '' %}
+          <span class="faculty-loc">({{ loc }})</span>
+        {%- endif %}
+      </div>
+    {% else %}
+      <div class="faculty-entry-head">
+        <span class="faculty-head-main">
+          <span class="faculty-org">{{ org | strip_html }}</span>
+          {%- if loc != '' %}
+            <span class="faculty-loc">({{ loc }})</span>
+          {%- endif %}
+          {%- if title != '' -%}
+            , {{ title }}
+          {%- endif %}
+        </span>
+        {%- if years != '' %}
+          <span class="faculty-years">{{ years }}</span>
+        {%- endif %}
+      </div>
+      {% if details.size > 0 %}
+        <div class="faculty-entry-line">{{ details | join: ', ' }}</div>
+      {% endif %}
+    {% endif %}
+  </li>
+{% endif %}

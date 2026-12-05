@@ -32,6 +32,8 @@ nav_order: 6
 
 {% if past.size > 0 %}
 
+---
+
 ## Past Courses
 
 <ul class="teach-list">

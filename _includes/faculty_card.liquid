@@ -1,6 +1,6 @@
 {% comment %}
   Faculty profile card (team page). Param: m = faculty member from admin_data.members.
-  Career lines are "|"-separated; a trailing ", <years>" segment is shown right-aligned.
+  Education and career entries are "|"-separated; each is drawn by faculty_entry.liquid.
 {% endcomment %}
 {% assign m = include.m %}
 <div class="faculty-card">
@@ -18,7 +18,7 @@
           <div>{{ m.affiliation }}</div>
         {% endif %}
         {% for pos in m.secondary_positions %}
-          <div>{{ pos }}</div>
+          <div class="faculty-secondary">{{ pos }}</div>
         {% endfor %}
       </div>
       {% if m.email or m.office %}
@@ -58,7 +58,12 @@
       {% if m.education %}
         <div class="faculty-edu">
           <div class="faculty-label">Education</div>
-          <div>{{ m.education }}</div>
+          <ul class="faculty-timeline">
+            {% assign edu_lines = m.education | split: '|' %}
+            {% for line in edu_lines %}
+              {% include faculty_entry.liquid line=line org_last=true %}
+            {% endfor %}
+          </ul>
         </div>
       {% endif %}
       {% if m.career %}
@@ -67,29 +72,7 @@
           <ul class="faculty-timeline">
             {% assign career_lines = m.career | split: '|' %}
             {% for line in career_lines %}
-              {% assign line = line | strip %}
-              {% if line != '' %}
-                {% assign parts = line | split: ', ' %}
-                {% assign years = parts | last | strip %}
-                {% if parts.size > 1 and years.size < 20 %}
-                  {% if years contains '19' or years contains '20' %}
-                    {% assign desc_len = line.size | minus: years.size | minus: 2 %}
-                    {% assign desc = line | slice: 0, desc_len %}
-                  {% else %}
-                    {% assign years = '' %}
-                    {% assign desc = line %}
-                  {% endif %}
-                {% else %}
-                  {% assign years = '' %}
-                  {% assign desc = line %}
-                {% endif %}
-                <li>
-                  <span class="faculty-role">{{ desc }}</span>
-                  {% if years != '' -%}
-                    <span class="faculty-years">{{ years }}</span>
-                  {%- endif %}
-                </li>
-              {% endif %}
+              {% include faculty_entry.liquid line=line %}
             {% endfor %}
           </ul>
         </div>
