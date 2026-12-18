@@ -203,6 +203,7 @@ exclude:
   - README.md
   - readme_preview/
   - vendor
+  - "*.map" # never publish source maps
 keep_files:
   - CNAME
   - .nojekyll
@@ -239,6 +240,7 @@ defaults:
 
 sass:
   style: compressed
+  sourcemap: never # do not publish .map files (security scan flags them)
 
 # -----------------------------------------------------------------------------
 # Jekyll Minifier
